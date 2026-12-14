@@ -1,31 +1,20 @@
-# Real-Time Operating Systems: EDF vs. RM vs. DM in FreeRTOS
+# Real-Time Operating Systems (ECE 5550)
 
-**ECE 5550 Real-Time Operating Systems · Ethan Kao**
+## Final project: EDF scheduling in FreeRTOS
 
-## Final project: Earliest-Deadline-First scheduling in FreeRTOS
+With Jeffy Ngo.
 
-*With Jeffy Ngo*
+FreeRTOS only does fixed-priority scheduling out of the box. We added earliest-deadline-first (EDF) and compared it against rate monotonic (RM) and deadline monotonic (DM) on the same periodic task sets.
 
-FreeRTOS ships with fixed-priority scheduling. We added **Earliest-Deadline-First (EDF)** dynamic scheduling and benchmarked it against two fixed-priority policies on the same periodic task sets:
+- All three policies live in one scheduler module (`scheduler.cpp` / `scheduler.h`), so we could switch between them for testing.
+- For EDF, `prvSetEDFPriorities()` gives the highest priority to the ready task with the earliest absolute deadline.
+- It only calls `vTaskPrioritySet()` when the order actually changes, to keep overhead down.
+- What we expected: EDF misses fewer deadlines as CPU utilization goes up.
 
-- **Rate Monotonic (RM)**
-- **Deadline Monotonic (DM)**
+The report, a demo video and the scheduler code (`final project.zip`) are in `Final Project/`.
 
-- **Implementation:**
-  - One scheduler module (`scheduler.cpp` / `scheduler.h`) runs all three policies, so they can be switched during testing.
-  - A new `prvSetEDFPriorities()` raises the ready task with the earliest *absolute* deadline to the highest priority.
-  - It only calls `vTaskPrioritySet()` when the order actually changes, to keep overhead low.
-- **Hypothesis tested:** EDF should miss fewer deadlines as processor utilization rises and relative deadlines vary. RM and DM are simpler but less flexible.
+## Other work
 
-📄 Report, demo video and scheduler source (`final project.zip`): [`Final Project/`](Final%20Project)
-
-## Projects and homework
-
-| Folder | Topic |
-|---|---|
-| `Project 1` | FreeRTOS tasks on Arduino (`question2.ino`, `question3.ino`) and a modified FreeRTOS `tasks.c` |
-| `Project 2` | Write-up and starter code |
-| `Project 3`, `Project 4` | Scheduling projects |
-| `HW 1`–`HW 4` | Real-time scheduling theory |
-
-**Tech:** C · C++ · FreeRTOS · Arduino
+- Project 1: FreeRTOS tasks on an Arduino (`question2.ino`, `question3.ino`) and a modified `tasks.c`
+- Projects 2 to 4: scheduling projects and write-ups
+- HW 1 to 4: homework
